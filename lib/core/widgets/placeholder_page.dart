@@ -40,18 +40,21 @@ class PlaceholderPage extends StatelessWidget {
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            // Content follows the locale: start is the right edge in Arabic
+            // and the left edge in English, never a fixed side.
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               Text(
                 title,
                 style: Theme.of(context).textTheme.headlineSmall,
-                textAlign: TextAlign.center,
+                textAlign: TextAlign.start,
               ),
               const SizedBox(height: AppSpacing.s),
               Text(
                 context.l10n.comingInSession(session),
                 style: Theme.of(context).textTheme.bodyMedium
                     ?.copyWith(color: context.colors.textMuted),
-                textAlign: TextAlign.center,
+                textAlign: TextAlign.start,
               ),
               if (showPreferences) ...<Widget>[
                 const SizedBox(height: AppSpacing.xxxl),

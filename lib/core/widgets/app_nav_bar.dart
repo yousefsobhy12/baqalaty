@@ -106,6 +106,10 @@ class _NavItem extends StatelessWidget {
         onTap: onTap,
         borderRadius: AppRadius.allS,
         child: Column(
+          // The bar is given a loose height by the Scaffold, so the item must
+          // size itself: without `min` the column fills the screen and pushes
+          // the whole bar over the content.
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             AnimatedContainer(
@@ -125,12 +129,20 @@ class _NavItem extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text(
-              destination.label,
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                color: tint,
+            // Material's own navigation bar clamps its labels too: without a
+            // cap a 1.5 text scale breaks "Categories" mid-word. Content text
+            // still scales fully; only the bar's own label is capped.
+            MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.2,
+              child: Text(
+                destination.label,
+                maxLines: 1,
+                overflow: TextOverflow.visible,
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                  color: tint,
+                ),
               ),
             ),
           ],
