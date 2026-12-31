@@ -1,0 +1,31 @@
+{
+  "@@locale": "ar",
+  "appName": "بقالتي",
+  "tabHome": "الرئيسية",
+  "tabCategories": "الأقسام",
+  "tabOffers": "العروض",
+  "tabOrders": "طلباتي",
+  "tabAccount": "حسابي",
+  "retry": "حاول تاني",
+  "errorTitle": "في حاجة غلط",
+  "errorUnexpected": "في حاجة غلط حصلت. حاول تاني.",
+  "errorNetwork": "اتأكد من النت وحاول تاني.",
+  "errorConfiguration": "التطبيق لسه مش متظبط. تقدر تتصفح كضيف.",
+  "pageNotFound": "الصفحة دي مش موجودة",
+  "comingInSession": "هيتعمل في جلسة {session}",
+  "@comingInSession": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTheme": "المظهر",
+  "settingsLanguage": "اللغة",
+  "themeSystem": "حسب النظام",
+  "themeLight": "فاتح",
+  "themeDark": "غامق",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "guest": "ضيف"
+}

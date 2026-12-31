@@ -1,0 +1,34 @@
+{
+  "@@locale": "en",
+  "appName": "Baqalaty",
+  "@appName": {
+    "description": "The application name shown on the splash and the home header."
+  },
+  "tabHome": "Home",
+  "tabCategories": "Categories",
+  "tabOffers": "Offers",
+  "tabOrders": "My orders",
+  "tabAccount": "Account",
+  "retry": "Try again",
+  "errorTitle": "Something went wrong",
+  "errorUnexpected": "Something went wrong. Please try again.",
+  "errorNetwork": "Check your connection and try again.",
+  "errorConfiguration": "The app is not configured yet. You can still browse as a guest.",
+  "pageNotFound": "This page does not exist",
+  "comingInSession": "Coming in session {session}",
+  "@comingInSession": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTheme": "Appearance",
+  "settingsLanguage": "Language",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "guest": "Guest"
+}
