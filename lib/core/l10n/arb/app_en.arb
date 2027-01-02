@@ -30,5 +30,6 @@
   "themeDark": "Dark",
   "languageArabic": "العربية",
   "languageEnglish": "English",
-  "guest": "Guest"
+  "guest": "Guest",
+  "devComponents": "Components (dev)"
 }

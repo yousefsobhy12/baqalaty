@@ -1,3 +1,7 @@
+// The shorthand this lint suggests renders as `new(...)` in the source,
+// which hides which widget a call site builds. Keep the explicit names.
+// ignore_for_file: unnecessary_type_name_in_constructor
+
 import 'package:baqalaty/core/l10n/l10n.dart';
 import 'package:baqalaty/core/preferences/domain/app_language.dart';
 import 'package:baqalaty/core/preferences/domain/app_theme_mode.dart';
@@ -14,7 +18,7 @@ import 'package:material_ui/material_ui.dart';
 /// lands in S10, but they are wired to the real cubit so switching is a
 /// genuine product behaviour, not a mock.
 class PreferencesToggles extends StatelessWidget {
-  const new({super.key});
+  const PreferencesToggles({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +75,11 @@ class PreferencesToggles extends StatelessWidget {
 }
 
 class _Choice extends StatelessWidget {
-  const new({required this.label, required this.selected, required this.onTap});
+  const _Choice({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
 
   final String label;
   final bool selected;

@@ -1,3 +1,7 @@
+// The shorthand this lint suggests renders as `new(...)` in the source,
+// which hides which widget a call site builds. Keep the explicit names.
+// ignore_for_file: unnecessary_type_name_in_constructor
+
 import 'package:baqalaty/core/l10n/l10n.dart';
 import 'package:baqalaty/core/theme/app_colors.dart';
 import 'package:baqalaty/core/theme/app_spacing.dart';
@@ -6,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Shown for an unknown route instead of a blank screen.
 class RouteErrorPage extends StatelessWidget {
-  const new({super.key});
+  const RouteErrorPage({super.key});
 
   @override
   Widget build(BuildContext context) {

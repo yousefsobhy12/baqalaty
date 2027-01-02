@@ -220,6 +220,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Guest'**
   String get guest;
+
+  /// No description provided for @devComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Components (dev)'**
+  String get devComponents;
 }
 
 class _AppLocalizationsDelegate

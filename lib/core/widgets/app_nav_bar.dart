@@ -1,3 +1,7 @@
+// The shorthand this lint suggests renders as `new(...)` in the source,
+// which hides which widget a call site builds. Keep the explicit names.
+// ignore_for_file: unnecessary_type_name_in_constructor
+
 import 'dart:ui' show ImageFilter;
 
 import 'package:baqalaty/core/theme/app_colors.dart';
@@ -7,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// One destination in [AppNavBar].
 class AppNavDestination {
-  const new({
+  const AppNavDestination({
     required this.label,
     required this.icon,
     required this.selectedIcon,
@@ -23,7 +27,7 @@ class AppNavDestination {
 /// The glass treatment (blur + thin border + top highlight) is applied here
 /// once so no screen has to repeat it.
 class AppNavBar extends StatelessWidget {
-  const new({
+  const AppNavBar({
     required this.destinations,
     required this.currentIndex,
     required this.onSelected,
@@ -80,7 +84,7 @@ class AppNavBar extends StatelessWidget {
 }
 
 class _NavItem extends StatelessWidget {
-  const new({
+  const _NavItem({
     required this.destination,
     required this.isSelected,
     required this.duration,

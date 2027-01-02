@@ -1,3 +1,7 @@
+// The shorthand this lint suggests renders as `new(...)` in the source,
+// which hides which widget a call site builds. Keep the explicit names.
+// ignore_for_file: unnecessary_type_name_in_constructor
+
 import 'package:baqalaty/core/l10n/l10n.dart';
 import 'package:baqalaty/core/widgets/app_nav_bar.dart';
 import 'package:go_router/go_router.dart';
@@ -6,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 /// Holds the five tabs with an indexed stack so each tab keeps its own
 /// navigation state, and pops back to the first tab instead of exiting.
 class ShellPage extends StatelessWidget {
-  const new({required this.navigationShell, super.key});
+  const ShellPage({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 

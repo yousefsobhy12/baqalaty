@@ -27,5 +27,6 @@
   "themeDark": "غامق",
   "languageArabic": "العربية",
   "languageEnglish": "English",
-  "guest": "ضيف"
+  "guest": "ضيف",
+  "devComponents": "مكوّنات التصميم (تجريبي)"
 }

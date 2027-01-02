@@ -1,7 +1,10 @@
 import 'package:baqalaty/core/l10n/l10n.dart';
 import 'package:baqalaty/core/theme/app_colors.dart';
 import 'package:baqalaty/core/theme/app_spacing.dart';
+import 'package:baqalaty/core/widgets/app_button.dart';
 import 'package:baqalaty/core/widgets/preferences_toggles.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Temporary body for a tab whose feature lands in a later session.
@@ -59,6 +62,18 @@ class PlaceholderPage extends StatelessWidget {
               if (showPreferences) ...<Widget>[
                 const SizedBox(height: AppSpacing.xxxl),
                 const PreferencesToggles(),
+                // Debug only: a way into the component gallery without a run
+                // flag. Release builds never show this.
+                if (kDebugMode) ...<Widget>[
+                  const SizedBox(height: AppSpacing.xl),
+                  AppButton(
+                    label: context.l10n.devComponents,
+                    variant: AppButtonVariant.secondary,
+                    icon: Icons.widgets_outlined,
+                    expand: false,
+                    onPressed: () => context.push('/dev/components'),
+                  ),
+                ],
               ],
             ],
           ),

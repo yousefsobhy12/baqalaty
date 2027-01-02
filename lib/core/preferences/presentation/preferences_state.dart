@@ -1,10 +1,14 @@
+// The shorthand this lint suggests renders as `new(...)` in the source,
+// which hides which widget a call site builds. Keep the explicit names.
+// ignore_for_file: unnecessary_type_name_in_constructor
+
 import 'package:baqalaty/core/preferences/domain/app_language.dart';
 import 'package:baqalaty/core/preferences/domain/app_theme_mode.dart';
 import 'package:baqalaty/core/preferences/domain/preferences_snapshot.dart';
 import 'package:equatable/equatable.dart';
 
 class PreferencesState extends Equatable {
-  const new({
+  const PreferencesState({
     this.themeMode = AppThemeMode.system,
     this.language = AppLanguage.ar,
     this.isLoaded = false,

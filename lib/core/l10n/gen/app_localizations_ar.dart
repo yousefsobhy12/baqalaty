@@ -73,4 +73,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guest => 'ضيف';
+
+  @override
+  String get devComponents => 'مكوّنات التصميم (تجريبي)';
 }

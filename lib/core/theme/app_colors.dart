@@ -1,3 +1,7 @@
+// The shorthand this lint suggests renders as `new(...)` in the source,
+// which hides which widget a call site builds. Keep the explicit names.
+// ignore_for_file: unnecessary_type_name_in_constructor
+
 import 'package:material_ui/material_ui.dart';
 
 /// Semantic colour tokens for Baqalaty.
@@ -7,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 /// identity must be a one-file change.
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
-  const new({
+  const AppColors({
     required this.brand,
     required this.brandDeep,
     required this.brandMid,

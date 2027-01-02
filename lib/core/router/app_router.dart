@@ -3,6 +3,8 @@ import 'package:baqalaty/core/router/app_routes.dart';
 import 'package:baqalaty/core/router/route_error_page.dart';
 import 'package:baqalaty/core/router/shell_page.dart';
 import 'package:baqalaty/core/widgets/placeholder_page.dart';
+import 'package:baqalaty/dev/components_gallery.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:go_router/go_router.dart';
 
 /// The single router for the app.
@@ -11,9 +13,21 @@ import 'package:go_router/go_router.dart';
 /// screen is added under the branch it belongs to in its own session.
 GoRouter createAppRouter() {
   return GoRouter(
-    initialLocation: AppRoutes.home,
+    // Dev escape hatch: `flutter run --dart-define=START_ROUTE=/dev/components`
+    // boots straight into a screen without touching this file. Release builds
+    // have no value, so they always start at home.
+    initialLocation: const String.fromEnvironment(
+      'START_ROUTE',
+      defaultValue: AppRoutes.home,
+    ),
     errorBuilder: (context, state) => const RouteErrorPage(),
     routes: <RouteBase>[
+      // Debug-only: the component gallery is never part of a release build.
+      if (kDebugMode)
+        GoRoute(
+          path: '/dev/components',
+          builder: (context, state) => const ComponentsGallery(),
+        ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             ShellPage(navigationShell: navigationShell),

@@ -1,3 +1,7 @@
+// The shorthand this lint suggests renders as `new(...)` in the source,
+// which hides which widget a call site builds. Keep the explicit names.
+// ignore_for_file: unnecessary_type_name_in_constructor
+
 import 'package:baqalaty/core/di/injection.dart';
 import 'package:baqalaty/core/l10n/l10n.dart';
 import 'package:baqalaty/core/preferences/domain/app_theme_mode.dart';
@@ -13,7 +17,7 @@ import 'package:material_ui/material_ui.dart';
 /// Preferences are already loaded in `main`, so the first frame is drawn with
 /// the right theme and language and nothing flashes.
 class BaqalatyApp extends StatelessWidget {
-  const new({super.key});
+  const BaqalatyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
